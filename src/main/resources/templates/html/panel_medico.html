@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Médico - SGIH</title>
+    <link rel="stylesheet" th:href="@{/style_medico.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="header-left">
+        <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" class="logo-hospital">
+        <div class="titulo">
+            <strong>Hospital Vida Sana</strong><br>
+            <span>Panel Médico - SGIH</span>
+        </div>
+    </div>
+    <div class="user-menu">
+        <input type="checkbox" id="menuToggle">
+        <label for="menuToggle">
+            <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="user-img">
+        </label>
+        <div class="user-dropdown">
+            <p>👨‍⚕️ Médico</p>
+            <button>Configuración</button>
+            <form th:action="@{/logout}" method="post" style="margin:0">
+                <button type="submit">Cerrar Sesión</button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h3 class="menu-title">Panel Médico</h3>
+        <ul class="menu">
+            <li class="menu-item active" onclick="activarMenu(this,'registroPaciente')">👤 Registrar / Consultar Paciente</li>
+            <li class="menu-item" onclick="activarMenu(this,'historiaMedica')">📄 Historia Clínica</li>
+            <li class="menu-item" onclick="activarMenu(this,'tratamientos')">💊 Registrar Tratamiento</li>
+            <li class="menu-item" onclick="activarMenu(this,'hospitalizacion')">🏥 Hospitalización</li>
+            <li class="menu-item" onclick="activarMenu(this,'reportes')">📊 Reportes Médicos</li>
+        </ul>
+    </aside>
+
+    <main>
+        <div class="panel active" id="registroPaciente">
+            <h2>Registro de Pacientes</h2>
+            <form id="formPaciente">
+                <input id="nombre" placeholder="Nombre completo" required>
+                <input id="documento" placeholder="Documento" required>
+                <input id="edad" type="number" placeholder="Edad">
+                <select id="sexo">
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                </select>
+                <input id="telefono" placeholder="Teléfono">
+                <input id="direccion" placeholder="Dirección">
+                <button type="submit">Guardar Paciente</button>
+            </form>
+            <hr>
+            <h3>Consulta de Pacientes</h3>
+            <div class="buscador">
+                <input id="inputBuscar" placeholder="Buscar por nombre o documento">
+                <button onclick="buscar()">Buscar</button>
+                <button onclick="cargar()" class="btn-gray">Ver Todos</button>
+            </div>
+            <table id="tablaPacientes">
+                <thead>
+                    <tr>
+                        <th>Nombre</th><th>Documento</th><th>Edad</th>
+                        <th>Sexo</th><th>Teléfono</th><th>Dirección</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="panel" id="historiaMedica">
+            <h2>Historia Clínica</h2>
+            <form>
+                <input placeholder="Documento del paciente">
+                <input placeholder="Motivo de consulta">
+                <input placeholder="Signos vitales">
+                <textarea placeholder="Descripción clínica"></textarea>
+                <textarea placeholder="Tratamiento"></textarea>
+                <button>Guardar</button>
+            </form>
+        </div>
+
+        <div class="panel" id="tratamientos">
+            <h2>Tratamientos</h2>
+            <form>
+                <input placeholder="Documento del paciente">
+                <input placeholder="Medicamento">
+                <input placeholder="Dosis">
+                <textarea placeholder="Indicaciones"></textarea>
+                <button>Registrar</button>
+            </form>
+        </div>
+
+        <div class="panel" id="hospitalizacion">
+            <h2>Hospitalización</h2>
+            <form>
+                <input placeholder="Documento del paciente">
+                <input placeholder="Número de cama">
+                <input type="date">
+                <select>
+                    <option>General</option>
+                    <option>UCI</option>
+                    <option>Observación</option>
+                </select>
+                <button>Registrar</button>
+            </form>
+        </div>
+
+        <div class="panel" id="reportes">
+            <h2>Reportes</h2>
+            <form>
+                <input placeholder="Documento del paciente">
+                <select>
+                    <option>Historia Clínica</option>
+                    <option>Tratamientos</option>
+                    <option>Hospitalización</option>
+                </select>
+                <button>Generar</button>
+            </form>
+        </div>
+    </main>
+</div>
+
+<script>
+    const URL_API = "http://localhost:8080/api/pacientes";
+
+    function activarMenu(elemento, id) {
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('.menu-item').forEach(i => i.classList.remove('active'));
+        elemento.classList.add('active');
+    }
+
+    async function cargar() {
+        try {
+            const res = await fetch(URL_API);
+            const data = await res.json();
+            renderizarTabla(data);
+        } catch (error) {
+            console.error("Error al cargar pacientes:", error);
+        }
+    }
+
+    function renderizarTabla(pacientes) {
+        const tbody = document.querySelector("#tablaPacientes tbody");
+        tbody.innerHTML = "";
+        pacientes.forEach(p => {
+            tbody.innerHTML += `
+            <tr>
+                <td>${p.nombre}</td>
+                <td>${p.documento}</td>
+                <td>${p.edad || '--'}</td>
+                <td>${p.sexo}</td>
+                <td>${p.telefono || '--'}</td>
+                <td>${p.direccion || '--'}</td>
+                <td><button class="btn-delete" onclick="eliminar(${p.id})">Eliminar</button></td>
+            </tr>`;
+        });
+    }
+
+    document.getElementById("formPaciente").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const data = {
+            nombre:    document.getElementById("nombre").value,
+            documento: document.getElementById("documento").value,
+            edad:      document.getElementById("edad").value,
+            sexo:      document.getElementById("sexo").value,
+            telefono:  document.getElementById("telefono").value,
+            direccion: document.getElementById("direccion").value
+        };
+        try {
+            await fetch(URL_API, {
+                method: "POST",
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            document.getElementById("formPaciente").reset();
+            cargar();
+        } catch (error) {
+            console.error("Error al guardar:", error);
+        }
+    });
+
+    async function eliminar(id) {
+        if (!confirm("¿Eliminar paciente?")) return;
+        try {
+            await fetch(`${URL_API}/${id}`, { method: "DELETE" });
+            cargar();
+        } catch (error) {
+            console.error("Error al eliminar:", error);
+        }
+    }
+
+    async function buscar() {
+        const texto = document.getElementById("inputBuscar").value;
+        if (!texto) { cargar(); return; }
+        try {
+            const res = await fetch(`${URL_API}?search=${texto}`);
+            const data = await res.json();
+            renderizarTabla(data);
+        } catch (error) {
+            console.error("Error al buscar:", error);
+        }
+    }
+
+    cargar();
+</script>
+
+</body>
+</html>

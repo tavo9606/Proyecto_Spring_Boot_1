@@ -1,0 +1,176 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #007bff, #00c6ff);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.formulario {
+    width: 90%;
+    max-width: 380px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.logo-container img {
+    width: 70px;
+    margin-bottom: 8px;
+}
+
+.nombre-hospital {
+    font-size: 17px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+h1 {
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.input-box {
+    position: relative;
+    margin: 15px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+}
+
+.input-box label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    padding: 0 5px;
+    color: #007bff;
+    transition: 0.3s;
+    pointer-events: none;
+    font-size: 13px;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -8px;
+    font-size: 11px;
+}
+
+.rol-container {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.rol-container label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.rol-container select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #007bff;
+    border-radius: 8px;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.recordar {
+    text-align: right;
+    margin-bottom: 12px;
+}
+
+.recordar a {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 13px;
+}
+
+.btn-login {
+    width: 100%;
+    padding: 11px;
+    background: #007bff;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #0056b3;
+}
+
+.registrarse {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.registrarse a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.alert-error {
+    background: #ffe0e0;
+    color: #c00;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    text-align: left;
+}
+
+.alert-success {
+    background: #e0ffe0;
+    color: #060;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    text-align: left;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        height: auto;
+    }
+    .formulario {
+        padding: 20px;
+        width: 95%;
+    }
+    h1 { font-size: 16px; }
+    .nombre-hospital { font-size: 15px; }
+    .logo-container img { width: 60px; }
+}
+
+@media (min-width: 768px) {
+    .formulario { max-width: 400px; }
+}
+
+@media (min-width: 1024px) {
+    .formulario {
+        max-width: 420px;
+        padding: 30px;
+    }
+}

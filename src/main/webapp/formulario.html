@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Login Hospital Vida Sana</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #2c7be5, #6ec6ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CONTENEDOR */
+.formulario {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.2);
+}
+
+/* LOGO */
+.logo {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+/* TITULOS */
+h2 {
+    margin: 5px;
+}
+
+h3 {
+    margin-bottom: 20px;
+    color: gray;
+}
+
+/* INPUTS */
+.input-box {
+    margin: 15px 0;
+    text-align: left;
+}
+
+.input-box input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    outline: none;
+}
+
+/* BOTÓN */
+button {
+    width: 100%;
+    padding: 10px;
+    background: #2c7be5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #1a5bb8;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="formulario">
+
+    <!-- LOGO -->
+    <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" class="logo">
+
+    <!-- TITULOS -->
+    <h2>Hospital Vida Sana</h2>
+    <h3>Acceso Médico</h3>
+
+    <!-- FORM -->
+    <form id="loginForm">
+
+        <div class="input-box">
+            <input type="text" id="usuario" placeholder="Usuario" required>
+        </div>
+
+        <div class="input-box">
+            <select id="rol" required>
+                <option value="">Selecciona rol</option>
+                <option value="medico">Médico</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" placeholder="Contraseña" required>
+        </div>
+
+        <button type="submit">Ingresar</button>
+
+    </form>
+
+</div>
+
+<script>
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const usuario = document.getElementById('usuario').value;
+    const rol = document.getElementById('rol').value;
+    const password = document.getElementById('password').value;
+
+    if (!rol) {
+        alert("Selecciona un rol");
+        return;
+    }
+
+    try {
+
+        const response = await fetch('http://localhost:8080/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ usuario, rol, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok && !data.error) {
+
+            alert("Bienvenido " + usuario);
+
+            localStorage.setItem("usuario", usuario);
+            localStorage.setItem("rol", rol);
+
+            window.location.href = "panel_medico.html";
+
+        } else {
+            alert(data.error || "Error en login");
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert("No se pudo conectar con el servidor");
+    }
+
+});
+
+</script>
+
+</body>
+</html>

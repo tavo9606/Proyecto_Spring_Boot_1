@@ -1,0 +1,207 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #f4f7f9;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #3b82f6;
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-hospital { width: 45px; }
+
+.titulo span {
+    font-size: 12px;
+    opacity: .8;
+}
+
+.user-menu { position: relative; }
+
+.user-img {
+    width: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.user-menu input { display: none; }
+
+.user-dropdown {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    color: black;
+    width: 160px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.2);
+    display: none;
+    padding: 10px;
+    z-index: 100;
+}
+
+.user-menu input:checked ~ .user-dropdown { display: block; }
+
+.user-dropdown p {
+    margin: 0 0 5px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.user-dropdown button,
+.user-dropdown form button {
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px;
+    border: none;
+    background: #3b82f6;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.user-dropdown form {
+    display: block;
+    margin: 0;
+    padding: 0;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 230px;
+    background: white;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+}
+
+.menu-title { margin-bottom: 10px; }
+
+.menu {
+    list-style: none;
+    padding: 0;
+}
+
+.menu-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: .3s;
+    font-weight: 500;
+}
+
+.menu-item:hover {
+    background: #e0ecff;
+    color: #2563eb;
+    transform: translateX(4px);
+}
+
+.menu-item.active {
+    background: #3b82f6;
+    color: white;
+}
+
+main {
+    flex: 1;
+    padding: 25px;
+}
+
+.panel {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.panel.active { display: block; }
+
+form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus { border-color: #3b82f6; }
+
+button {
+    padding: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .2s;
+    font-size: 14px;
+}
+
+button:hover { background: #2563eb; }
+.btn-gray { background: #6b7280; }
+.btn-gray:hover { background: #4b5563; }
+.btn-delete { background: #ef4444; font-size: 12px; }
+.btn-delete:hover { background: #dc2626; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #3b82f6;
+    color: white;
+}
+
+tr:hover { background: #f9fafb; }
+
+.buscador {
+    margin-bottom: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.buscador input { flex: 1; }
+
+@media (max-width: 900px) {
+    .layout { flex-direction: column; }
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+}
